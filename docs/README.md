@@ -12,7 +12,7 @@ evidence tracks.
 | [Script reference](scripts.md) | Find the orchestrators and their inputs and outputs. |
 | [Dependencies and NTQR 0.9](dependencies.md) | Check package pins and configure the native CBC solver. |
 | [Reliability](reliability.md) | Check study design constraints, resumable artifacts, and failure handling. |
-| [Claim and method audit](audits/claim_method_audit.md) | Trace the study's claims to their producing methods. |
+| [Claim and method audits](audits/README.md) | Trace the study's claims to their producing methods. |
 | [Research integrity](research_integrity.md) and [claim registry](research_map.json) | Trace the source, citations, and scope of the evidence. |
 | [Publication package](PUBLICATION_PACKAGE.md) | Find the archived release and its publication artifacts. |
 | [Runtime profiling](runtime_profiling.md) | Interpret recorded performance measurements. |
