@@ -257,25 +257,23 @@ with the same `measure_error_correlations` diagnostic.
 
 ### Herfindahl exposure: concentration predicts shared-error risk
 
-The fan-out is not arbitrary: keying the shared shock on the grouping axis makes a
-trio's confound exposure equal to its same-group pair count — the Herfindahl index —
-so the composition-to-exposure relationship has a closed-form backbone. That backbone
-is a designed, internally-consistent property of this instrument, not an independent
-empirical law: the closed form follows *by construction* from how the confound is
-keyed. What the simulation then genuinely tests — the falsifiable link — is whether
-NTQR's exact recovery actually degrades as that exposure rises. Let a
-panel have seat fractions $p_b$ across the confound's grouping axis (here ideology,
+Keying the shared shock on the grouping axis makes a trio's exposure equal to
+its same-group pair count. The panel's Herfindahl index determines the
+expected count for a uniformly drawn trio of distinct seats. The simulation
+tests whether NTQR recovery degrades as exposure rises.
+
+Let a panel have seat fractions $p_b$ across the confound's grouping axis (here ideology,
 with $B$ groups). The probability that two seats drawn with replacement fall in the
 same group is the **Herfindahl–Hirschman index** $H = \sum_b p_b^2$
 (`theory.herfindahl_index`); for distinct seats it is the finite-panel correction
 $\sum_b c_b(c_b-1)/[N(N-1)]$ (`theory.same_group_pair_probability`), and the
 expected number of same-group pairs among the three pairs of a trio is three times
-that. Because the shared error shock is keyed on the group, a trio's exposure to it
-is exactly its same-group pair count. Holding competence fixed, the realized
-error-correlation NTQR measures is therefore monotone increasing in $H$, and — since
-the exact error-independent solver is the one whose assumption that exposure
-violates — so is recovery error. $H$ is minimized at $1/B$ by a perfectly balanced
-panel and maximized at $1$ by a single-group panel, which is precisely the
+that. At fixed panel size, the expected count increases with $H$. With
+competence held fixed, higher exposure predicts greater realized error
+correlation and higher recovery error in this simulation.
+
+$H$ is minimized at $1/B$ by a perfectly balanced panel and maximized at $1$ by
+a single-group panel, which is precisely the
 representative-versus-single-bloc axis. The maximin sortition quota makes this
 exact: a representative draw attains $H = 1/B$ (here $1/3$), single-bloc selection
 attains $H = 1$, and random selection sits between — an ordering that matches their
