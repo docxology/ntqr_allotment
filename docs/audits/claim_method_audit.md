@@ -51,7 +51,7 @@ two majority-vote evaluations, assuming the crowd is right or wrong, and
 
 | Method | Unit of analysis | Aggregation or uncertainty | Artifact boundary |
 | --- | --- | --- | --- |
-| Synthetic sweep | Strategy x panel size x profile cell x seed | Mean, SD, CI, degenerate-row exclusion, config hash, worker count, trial timeout | `sweep_results.json`, `sweep_aggregated.csv` |
+| Synthetic sweep | Strategy x panel size x profile cell x seed | Mean, SD, CI, degenerate-row exclusion, config hash, worker count | `sweep_results.json`, `sweep_aggregated.csv` |
 | Trio EIE recovery | One usable NTQR trio | Oracle-referenced recovery error | `src/ntqr_allotment/ntqr_eval.py` |
 | Ensemble-of-trios | Up to configured usable trios per panel | Average oracle-referenced trio errors | `src/ntqr_allotment/pipeline.py` |
 | Tolerance regression | Unique non-degenerate (`rho`, strategy) cells | OLS slope with bootstrap CI | `independence_sweep.csv` |
@@ -63,3 +63,14 @@ two majority-vote evaluations, assuming the crowd is right or wrong, and
 | Figure readability contract | Manuscript-facing static PNG figures | Shared typography floor, claim title, direct labels, source/statistic/caveat caption fields | `figure_parts/_common.py`, `tests/test_figures.py`, Results captions |
 | Steganographic provenance variant | Source PDF plus generated cover image | Plain JSON payload embedded in PNG LSBs and mirrored as PDF comments; extraction tests verify round-trip | `stego_manifest.json`, `ntqr_cover_stego.png`, `NTQR_allotment_combined_stego.pdf` |
 | Local web explorer | Generated source tables and figures | Filters, row previews, figure contract notes | `output/web/ntqr_explorer.html` |
+
+The [retained synthetic sweep](../../output/data/sweep_results.json) records
+the `manuscript_contrast` configuration, seeds, worker count, and total
+degenerate rows. Its historical metadata omits the trial timeout, the reasons
+for individual failures, and the solver and dependency versions.
+
+The [current sweep producer](../../scripts/run_sweep.py) records
+`trial_timeout_s` (`null` when unset), failure counts and reasons, and runtime
+versions in newly generated JSON. Use the [offline reproduction guide](../reproduction.md)
+for a separate seeded replay and keep the retained full-grid evidence with
+its original provenance.
