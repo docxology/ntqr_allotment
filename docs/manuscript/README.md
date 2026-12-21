@@ -6,6 +6,8 @@ The numbered Markdown files in this directory are the canonical source.
 - [Methods](02_methods.md), [results](03_results.md), and [discussion](04_discussion.md)
 - [References](99_references.md) and [BibTeX bibliography](references.bib)
 - [Paper configuration](config.yaml), [LaTeX preamble](preamble.md), and [figure registry](figure_registry.json)
+- [Manuscript status](MANUSCRIPT_STATUS.md) and
+  [maintenance instructions](AGENTS.md)
 
 Edit the numbered Markdown to change the paper. Keep computed claims as
 `{{TOKEN}}` placeholders. The bridge resolves them from the retained data
