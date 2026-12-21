@@ -1,7 +1,28 @@
-# AGENTS.md — docs/manuscript/
+# Manuscript maintenance
 
-Layout: `00_abstract.md` … `04_discussion.md`, `99_references.md`, `preamble.md`, `config.yaml` (paper metadata), `references.bib`, `README.md`.
-Invariant: source-of-truth manuscript markdown. Numbers are `{{TOKEN}}` placeholders hydrated from `output/data/manuscript_variables.json` at render time — never paste literal statistics here; regenerate variables instead. `config.yaml` feeds PDF metadata/publication fields.
-Gotcha: `output/manuscript/` is the hydrated copy — edit here, not there.
-Verify: `uv run python -m infrastructure.validation.cli markdown docs/manuscript/ --repo-root <template root>` (run from the template checkout).
-- Repo-wide policy: `../AGENTS.md` (ongoing); the shared policy for template projects is maintained in the template repository, not restated here.
+- Canonical sections: [abstract](00_abstract.md), [introduction](01_introduction.md),
+  [methods](02_methods.md), [results](03_results.md), [discussion](04_discussion.md),
+  and [references](99_references.md).
+- Rendering inputs: [configuration](config.yaml), [preamble](preamble.md),
+  [bibliography](references.bib), and [figure registry](figure_registry.json).
+- Directory guides: [manuscript index](README.md),
+  [manuscript status](MANUSCRIPT_STATUS.md), and this maintenance guide
+  ([AGENTS.md](AGENTS.md)). Follow the [repository policy](../../AGENTS.md)
+  and [documentation policy](../AGENTS.md).
+
+Edit the numbered sources here. Keep computed claims as `{{TOKEN}}`
+placeholders. Hydration reads the retained study records and writes the
+variable map to `output/manuscript_variables.json` and the derived
+Markdown to `output/manuscript/`.
+
+From the study root, after [setting up the locked environment](../reproduction.md),
+check the retained inputs and generated manuscript files:
+
+```sh
+uv run --no-sync python scripts/z_generate_manuscript_variables.py --check
+```
+
+For PDF, HTML, and EPUB verification, use the
+[pinned Template render](../reproduction.md#pinned-manuscript-render) in a
+disposable checkout. That route uses the retained inputs and runs Template
+Stage 03 and Stage 04.
