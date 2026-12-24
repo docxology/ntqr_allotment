@@ -8,7 +8,7 @@ upgrades the single-run existence demonstration toward a measured estimate: it
 reports how often the cross<same direction holds across runs, with mean and spread.
 
 Uses live Ollama when reachable, otherwise the deterministic offline core. The
-result is labeled "live empirical, n-limited (multi-seed)" — more runs, not a
+result is labeled with its honest provenance (multi-seed) — more runs, not a
 different claim class. Writes ``output/data/cross_family_multiseed.json``.
 
 Usage:
@@ -39,6 +39,7 @@ from ntqr_allotment.cross_family import (
     offline_judge_provenance,
     pair_correlation_records,
     pair_record_rows,
+    provenance_label,
     summarize_pair_groups,
 )
 from ntqr_allotment.personas import PersonaSpec
@@ -154,7 +155,9 @@ def main() -> None:
     for seed in args.seeds:
         panel, corpus = _panel_for_seed(args, seed, live)
         matrix = build_pairwise_error_correlation_matrix(panel, corpus)
-        contrast = contrast_same_vs_cross_family(matrix)
+        contrast = contrast_same_vs_cross_family(
+            matrix, label=provenance_label(live=live)
+        )
         pair_records = pair_correlation_records(matrix)
         group_summaries = summarize_pair_groups(matrix, seed=seed)
         nonzero_pairs = count_nonzero_pairs(matrix)
@@ -175,7 +178,9 @@ def main() -> None:
             }
         )
 
-    agg = aggregate_contrasts(contrasts)
+    agg = aggregate_contrasts(
+        contrasts, label=provenance_label(live=live, multi_seed=True)
+    )
     payload = {
         "schema_version": 2,
         "live_ollama": live,

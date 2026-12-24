@@ -229,6 +229,9 @@
   "MECH_CORR_SIZE9": [
     0.0105
   ],
+  "MECH_MAX_WITHIN_PEARSON": [
+    0.71
+  ],
   "MECH_N_SEEDS": [
     12
   ],

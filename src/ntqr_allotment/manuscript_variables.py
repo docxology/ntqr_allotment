@@ -12,6 +12,7 @@ from typing import Iterable
 import yaml
 
 from .statistics_analysis import bootstrap_slope_ci
+from .trio_conditioning import within_strategy_pearson
 
 DEFAULT_CSV_PATH = (
     Path(__file__).resolve().parents[2] / "output" / "data" / "sweep_aggregated.csv"
@@ -849,6 +850,9 @@ def compute_mechanism_tokens(json_path: Path | None = None) -> dict[str, str]:
     for size in (3, 6, 9, 12):
         if size in by_size:
             tokens[f"MECH_CORR_SIZE{size}"] = f"{by_size[size]:.4f}"
+    within = within_strategy_pearson(data["records"])
+    if within:
+        tokens["MECH_MAX_WITHIN_PEARSON"] = f"{max(within.values()):+.2f}"
     return tokens
 
 

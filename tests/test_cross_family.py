@@ -20,6 +20,7 @@ import pytest
 
 from ntqr_allotment.corpus import make_arithmetic_corpus
 from ntqr_allotment.cross_family import (
+    OFFLINE_DIAGNOSTIC_LABEL,
     FamilyContrast,
     PairwiseCorrelationMatrix,
     TaggedJudgeVotes,
@@ -32,6 +33,7 @@ from ntqr_allotment.cross_family import (
     model_family,
     ollama_panel_available,
     pair_correlation_records,
+    provenance_label,
     summarize_pair_groups,
 )
 from ntqr_allotment.personas import PersonaSpec
@@ -258,6 +260,31 @@ def test_contrast_label_is_honest_provenance():
         build_pairwise_error_correlation_matrix(panel, corpus)
     )
     assert contrast.label == "live empirical, n-limited"
+
+
+def test_provenance_label_distinguishes_live_and_offline() -> None:
+    assert provenance_label(live=True) == "live empirical, n-limited"
+    assert provenance_label(live=False) == OFFLINE_DIAGNOSTIC_LABEL
+    assert "live empirical" not in provenance_label(live=False)
+    assert provenance_label(live=True, multi_seed=True) == (
+        "live empirical, n-limited (multi-seed)"
+    )
+    assert "live empirical" not in provenance_label(live=False, multi_seed=True)
+
+
+def test_contrast_and_aggregate_accept_offline_label() -> None:
+    corpus = make_arithmetic_corpus(300, seed=11)
+    panel = make_family_correlated_votes(
+        families=["qwen2", "qwen2", "gemma3", "gemma3"], corpus=corpus, seed=11
+    )
+    matrix = build_pairwise_error_correlation_matrix(panel, corpus)
+    offline = provenance_label(live=False)
+    contrast = contrast_same_vs_cross_family(matrix, label=offline)
+    assert contrast.label == offline
+    agg = aggregate_contrasts(
+        [contrast], label=provenance_label(live=False, multi_seed=True)
+    )
+    assert agg.label == provenance_label(live=False, multi_seed=True)
 
 
 def test_source_documents_signed_magnitude_not_absolute_claim():

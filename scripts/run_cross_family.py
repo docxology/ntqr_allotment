@@ -6,9 +6,9 @@ NTQR's supervised estimator, and reports the SIGNED same-vs-cross family
 contrast. Uses live Ollama models when a server is reachable, otherwise the
 deterministic offline core (families derived from the requested model tags).
 
-The contrast is reported with its honest provenance label
-("live empirical, n-limited") and as a SIGNED magnitude — never as
-"sortition validated" in absolute terms.
+The contrast is reported with its honest provenance label (live empirical when
+Ollama is reachable, offline deterministic diagnostic otherwise) and as a SIGNED
+magnitude — never as "sortition validated" in absolute terms.
 
 Usage:
     uv run python scripts/run_cross_family.py [--n-items 400] [--shared-strength 0.85] \
@@ -37,6 +37,7 @@ from ntqr_allotment.cross_family import (
     offline_judge_provenance,
     pair_correlation_records,
     pair_record_rows,
+    provenance_label,
     summarize_pair_groups,
 )
 from ntqr_allotment.personas import PersonaSpec
@@ -128,7 +129,9 @@ def main() -> None:
         judge_provenance = offline_judge_provenance(models, replicates_per_model)
 
     matrix = build_pairwise_error_correlation_matrix(panel, corpus)
-    contrast = contrast_same_vs_cross_family(matrix)
+    contrast = contrast_same_vs_cross_family(
+        matrix, label=provenance_label(live=live)
+    )
     pair_records = pair_correlation_records(matrix)
     group_summaries = summarize_pair_groups(matrix, seed=seed)
     nonzero_pairs = count_nonzero_pairs(matrix)

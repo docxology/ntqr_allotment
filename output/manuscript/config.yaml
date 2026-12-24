@@ -62,6 +62,7 @@ analysis:
     - run_postdoc_panel.py
     - run_personas.py
     - run_bloc_phase.py
+    - run_trio_conditioning.py
     - z_generate_manuscript_variables.py
     - make_cover.py
     - make_figures.py
