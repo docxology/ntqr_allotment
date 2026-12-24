@@ -1,9 +1,9 @@
 {
   "metadata": {
     "aggregate_count": 256,
-    "command": "PYTHONHASHSEED=0 uv run python scripts/_clean_sweep.py  # physical-filter + scan-cap + deterministic",
+    "command": "uv run python scripts/run_sweep.py --workers 12",
     "config_hash": "fda4da941cf0",
-    "config_path": "manuscript/config.yaml",
+    "config_path": "docs/manuscript/config.yaml",
     "degenerate_rows": 2388,
     "n_experts": 96,
     "n_items_values": "300",

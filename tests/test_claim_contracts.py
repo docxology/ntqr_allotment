@@ -827,6 +827,8 @@ def test_size_penalty_mechanism_is_measured_not_asserted() -> None:
     assert "size-growing error-correlation mechanism" in source
     assert "{{MECH_CORR_VERDICT}}" in source
     assert "{{MECH_N_TRIO_RECORDS}}" in source
+    assert "{{MECH_MAX_WITHIN_PEARSON}}" in source
+    assert "+0.70" not in source
     assert "fig:triocond" in source
     assert "trio_conditioning.py" in rendered
     assert "does not identify a positive mechanism" in _compact(rendered)

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import csv
 import json
+import shlex
 from pathlib import Path
 
 import yaml
@@ -186,3 +187,34 @@ def test_analytical_prediction_artifact_contract() -> None:
         0.35,
         0.5,
     }
+
+
+def test_manuscript_pipeline_roster_is_dependency_ordered_and_complete() -> None:
+    repo_root = Path(__file__).resolve().parents[1]
+    config = yaml.safe_load(
+        (repo_root / "docs/manuscript/config.yaml").read_text(encoding="utf-8")
+    )
+    scripts = config["analysis"]["scripts"]
+    assert scripts, "analysis.scripts allowlist must not be empty"
+    assert "run_trio_conditioning.py" in scripts
+    trio_index = scripts.index("run_trio_conditioning.py")
+    assert trio_index < scripts.index("z_generate_manuscript_variables.py")
+    assert trio_index < scripts.index("make_extended_figures.py")
+    for name in scripts:
+        assert (repo_root / "scripts" / name).is_file(), f"missing pipeline script {name}"
+
+
+def test_retained_sweep_provenance_references_existing_inputs() -> None:
+    repo_root = Path(__file__).resolve().parents[1]
+    for name in ("sweep_results.json", "analytical_predictions.json"):
+        payload = json.loads(
+            (repo_root / "output/data" / name).read_text(encoding="utf-8")
+        )
+        metadata = payload["metadata"]
+        assert metadata["config_path"] == "docs/manuscript/config.yaml"
+        assert (repo_root / metadata["config_path"]).is_file()
+        tokens = shlex.split(metadata["command"])
+        script_tokens = [token for token in tokens if token.endswith(".py")]
+        assert script_tokens, "recorded command must name a producer script"
+        for token in script_tokens:
+            assert (repo_root / token).is_file(), f"missing producer script {token}"

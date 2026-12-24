@@ -18,6 +18,7 @@ from ntqr_allotment.trio_conditioning import (
     panel_trio_diagnostics,
     pearson,
     summarize_trio_diagnostics,
+    within_strategy_pearson,
 )
 from scripts.run_trio_conditioning import _write_summary
 
@@ -103,6 +104,22 @@ def test_pearson_known_values_and_constant_series() -> None:
         pearson([1.0], [2.0])
     with pytest.raises(ValueError, match="length >= 2"):
         pearson([], [])
+
+
+def test_within_strategy_pearson_groups_by_strategy() -> None:
+    records = [
+        {"strategy": "a", "eie_error": 1.0, "mean_abs_corr": 0.01},
+        {"strategy": "a", "eie_error": 2.0, "mean_abs_corr": 0.02},
+        {"strategy": "a", "eie_error": 3.0, "mean_abs_corr": 0.03},
+        {"strategy": "b", "eie_error": 1.0, "mean_abs_corr": 0.03},
+        {"strategy": "b", "eie_error": 2.0, "mean_abs_corr": 0.02},
+        {"strategy": "b", "eie_error": 3.0, "mean_abs_corr": 0.01},
+        {"strategy": "c", "eie_error": 1.0, "mean_abs_corr": 0.01},
+    ]
+    result = within_strategy_pearson(records)
+    assert result["a"] == pytest.approx(1.0)
+    assert result["b"] == pytest.approx(-1.0)
+    assert "c" not in result
 
 
 def test_empty_trio_summary_serializes_and_renders_unavailable(

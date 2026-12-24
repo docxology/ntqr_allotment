@@ -165,10 +165,40 @@ def pearson(xs: Sequence[float], ys: Sequence[float]) -> float:
     return sxy / (sxx**0.5 * syy**0.5)
 
 
+def within_strategy_pearson(
+    records: Sequence[TrioDiagnostic | dict[str, Any]],
+) -> dict[str, float]:
+    """Pearson(per-trio error, |error-correlation|) within each strategy.
+
+    Accepts either :class:`TrioDiagnostic` objects or the serialized dict
+    records from ``trio_conditioning.json``. Strategies with fewer than two
+    records are omitted because the correlation is undefined.
+    """
+    buckets: dict[str, tuple[list[float], list[float]]] = {}
+    for rec in records:
+        if isinstance(rec, TrioDiagnostic):
+            strategy = rec.strategy
+            error = rec.eie_error
+            correlation = rec.mean_abs_corr
+        else:
+            strategy = str(rec["strategy"])
+            error = float(rec["eie_error"])
+            correlation = float(rec["mean_abs_corr"])
+        errors, correlations = buckets.setdefault(strategy, ([], []))
+        errors.append(error)
+        correlations.append(correlation)
+    return {
+        strategy: pearson(errors, correlations)
+        for strategy, (errors, correlations) in sorted(buckets.items())
+        if len(errors) >= 2
+    }
+
+
 __all__ = [
     "TrioDiagnostic",
     "panel_trio_diagnostics",
     "mean_by_size",
     "pearson",
+    "within_strategy_pearson",
     "summarize_trio_diagnostics",
 ]

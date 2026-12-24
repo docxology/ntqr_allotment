@@ -32,9 +32,10 @@ identity of the third judge, so an arbitrary pair is measured by forming a trio
 ``[votes_i, votes_j, votes_i]`` and reading the ``(0,1)`` entry.
 
 ANTI-OVERCLAIM (ISC-88): :class:`FamilyContrast` reports a SIGNED magnitude
-(cross minus same), explicitly labeled ``"live empirical, n-limited"``. A
-negative delta means the measurement recovered the expected ordering on the
-sample at hand; it must NEVER be reported as "sortition validated" in absolute
+(cross minus same), labeled by an explicit provenance string (live empirical when
+real Ollama models were used, offline diagnostic when the deterministic core was
+used). A negative delta means the measurement recovered the expected ordering on
+the sample at hand; it must NEVER be reported as "sortition validated" in absolute
 terms.
 
 All offline randomness is seeded (:func:`numpy.random.default_rng`) ->
@@ -56,6 +57,29 @@ from .corpus import CorpusItem
 from .personas import OllamaJudge, PersonaSpec, provenance_for_judge
 from .dependence import measure_error_correlations
 from .statistics_analysis import mean_ci_summary
+
+LIVE_EMPIRICAL_LABEL = "live empirical, n-limited"
+OFFLINE_DIAGNOSTIC_LABEL = "offline deterministic diagnostic, not empirical"
+MULTI_SEED_LIVE_EMPIRICAL_LABEL = "live empirical, n-limited (multi-seed)"
+MULTI_SEED_OFFLINE_DIAGNOSTIC_LABEL = (
+    "offline deterministic diagnostic, not empirical (multi-seed)"
+)
+
+
+def provenance_label(*, live: bool, multi_seed: bool = False) -> str:
+    """Return the honest provenance label for a cross-family contrast.
+
+    The deterministic offline core is a diagnostic of the measurement machinery,
+    not empirical evidence about real models, so it must never be serialized
+    under the live-empirical label.
+    """
+    if live:
+        return (
+            MULTI_SEED_LIVE_EMPIRICAL_LABEL if multi_seed else LIVE_EMPIRICAL_LABEL
+        )
+    return (
+        MULTI_SEED_OFFLINE_DIAGNOSTIC_LABEL if multi_seed else OFFLINE_DIAGNOSTIC_LABEL
+    )
 
 
 def model_family(model: str) -> str:
@@ -197,9 +221,10 @@ class FamilyContrast(NamedTuple):
 
     ``delta_cross_minus_same`` is a SIGNED magnitude: a negative value means
     cross-family pairs were *less* error-correlated than same-family pairs on
-    this sample. ``label`` is always ``"live empirical, n-limited"`` to keep the
-    provenance honest. This is NEVER to be reported as "sortition validated" in
-    absolute terms — it is a measured, sample-size-limited contrast.
+    this sample. ``label`` records provenance (live empirical when real Ollama
+    models were used, offline diagnostic otherwise) to keep it honest. This is
+    NEVER to be reported as "sortition validated" in absolute terms — it is a
+    measured, sample-size-limited contrast.
     """
 
     mean_abs_same_family: float
@@ -281,7 +306,11 @@ def summarize_pair_groups(
     return tuple(summaries)
 
 
-def contrast_same_vs_cross_family(matrix: PairwiseCorrelationMatrix) -> FamilyContrast:
+def contrast_same_vs_cross_family(
+    matrix: PairwiseCorrelationMatrix,
+    *,
+    label: str = LIVE_EMPIRICAL_LABEL,
+) -> FamilyContrast:
     """Partition panel pairs by family and report the signed |corr| contrast.
 
     Same-family pairs share a family tag; cross-family pairs do not. The
@@ -289,11 +318,13 @@ def contrast_same_vs_cross_family(matrix: PairwiseCorrelationMatrix) -> FamilyCo
     each group and the SIGNED delta ``cross - same``. An empty group yields a
     ``nan`` mean (and is propagated into the delta) rather than raising, so a
     single-family or single-pair panel still returns. The result is labeled
-    ``"live empirical, n-limited"`` and is a signed magnitude — never an
-    absolute "sortition validated" claim.
+    with ``label`` (default ``"live empirical, n-limited"``; pass
+    :func:`provenance_label` for offline runs) and is a signed magnitude —
+    never an absolute "sortition validated" claim.
 
     Args:
         matrix: A populated :class:`PairwiseCorrelationMatrix`.
+        label: Honest provenance label for the contrast.
 
     Returns:
         A :class:`FamilyContrast`.
@@ -315,7 +346,7 @@ def contrast_same_vs_cross_family(matrix: PairwiseCorrelationMatrix) -> FamilyCo
         delta_cross_minus_same=mean_cross - mean_same,
         n_same_pairs=len(same),
         n_cross_pairs=len(cross),
-        label="live empirical, n-limited",
+        label=label,
     )
 
 
@@ -340,13 +371,19 @@ class MultiSeedContrast(NamedTuple):
     label: str
 
 
-def aggregate_contrasts(contrasts: Sequence[FamilyContrast]) -> MultiSeedContrast:
+def aggregate_contrasts(
+    contrasts: Sequence[FamilyContrast],
+    *,
+    label: str = MULTI_SEED_LIVE_EMPIRICAL_LABEL,
+) -> MultiSeedContrast:
     """Aggregate per-run family contrasts into a sign-stability summary.
 
     Args:
         contrasts: One :class:`FamilyContrast` per independent run (non-empty);
             runs with a non-finite delta (a degenerate single-family panel) are
             dropped before aggregation.
+        label: Honest provenance label for the aggregate (pass
+            :func:`provenance_label` for offline runs).
 
     Returns:
         A :class:`MultiSeedContrast` over the finite-delta runs.
@@ -374,7 +411,7 @@ def aggregate_contrasts(contrasts: Sequence[FamilyContrast]) -> MultiSeedContras
         min_delta=float(arr.min()),
         max_delta=float(arr.max()),
         deltas=tuple(float(d) for d in deltas),
-        label="live empirical, n-limited (multi-seed)",
+        label=label,
     )
 
 
@@ -659,6 +696,9 @@ def offline_judge_provenance(
 
 
 __all__ = [
+    "LIVE_EMPIRICAL_LABEL",
+    "OFFLINE_DIAGNOSTIC_LABEL",
+    "provenance_label",
     "model_family",
     "TaggedJudgeVotes",
     "PairwiseCorrelationMatrix",

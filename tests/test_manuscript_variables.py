@@ -18,6 +18,7 @@ from ntqr_allotment.manuscript_variables import (
     compute_cross_family_tokens,
     compute_extension_tokens,
     compute_independence_tokens,
+    compute_mechanism_tokens,
     compute_postdoc_panel_tokens,
     compute_power_tokens,
     compute_threshold_tokens,
@@ -672,6 +673,13 @@ def test_compute_cross_family_tokens_from_live_artifact() -> None:
 def test_compute_cross_family_tokens_missing_artifact_raises(tmp_path: Path) -> None:
     with pytest.raises(FileNotFoundError, match="run_cross_family"):
         compute_cross_family_tokens(tmp_path / "absent.json")
+
+
+def test_compute_mechanism_tokens_emits_max_within_pearson() -> None:
+    tokens = compute_mechanism_tokens(_DATA / "trio_conditioning.json")
+    assert tokens["MECH_MAX_WITHIN_PEARSON"] == "+0.71"
+    assert tokens["MECH_N_TRIO_RECORDS"]
+    assert tokens["MECH_CORR_SIZE3"]
 
 
 def test_compute_threshold_tokens_emits_separation_verdict() -> None:
