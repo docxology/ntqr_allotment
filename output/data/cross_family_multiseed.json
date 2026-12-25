@@ -1,6 +1,6 @@
 {
   "config_hash": "a7457d3a89d9",
-  "config_path": "manuscript/config.yaml",
+  "config_path": "docs/manuscript/config.yaml",
   "cross_pairs_per_run": 4,
   "deltas": [
     -0.069862,

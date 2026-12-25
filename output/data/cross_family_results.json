@@ -1,6 +1,6 @@
 {
   "config_hash": "487db462c9b9",
-  "config_path": "manuscript/config.yaml",
+  "config_path": "docs/manuscript/config.yaml",
   "delta_cross_minus_same": -0.069862,
   "families": [
     "qwen2",
