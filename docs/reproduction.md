@@ -1,8 +1,8 @@
 # Reproduce the study offline
 
 Run the following commands from a study checkout. The project pins
-[Python 3.15](../.python-version) by default and CI covers Python 3.12,
-3.13, and 3.15. See [dependencies](dependencies.md) for the vendored NTQR
+[Python 3.13](../.python-version) by default and CI covers Python 3.12 and
+3.13. See [dependencies](dependencies.md) for the vendored NTQR
 wheel, pinned allotment source and CBC solver setup.
 
 ```bash
@@ -76,8 +76,8 @@ live data producers. The targeted render above uses the recorded artifacts
 and leaves those producers idle.
 
 In the working checkout, look for
-`output/pdf/ntqr_allotment_combined.pdf`, `output/web/index.html`, and
-`output/epub/ntqr_allotment_combined.epub`. Stage 04 writes its validation
+`output/pdf/NTQR_allotment_combined.pdf`, `output/web/index.html`, and
+`output/epub/NTQR_allotment_combined.epub`. Stage 04 writes its validation
 report and rendered provenance receipt in `output/reports/`.
 Check the abstract, introduction, methods, results, discussion, and references,
 as well as the cover, twenty body figures, and resolved citations. The preamble

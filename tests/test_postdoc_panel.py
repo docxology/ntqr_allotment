@@ -243,20 +243,23 @@ def test_postdoc_offline_cli_reports_unavailable_live_alignment(tmp_path: Path) 
     ]
 
 
-@pytest.mark.parametrize(
-    ("flag", "message"),
-    [
-        ("--n-reviewers", "n_reviewers must cover the largest panel"),
-        ("--n-applications", "n_items must be positive"),
-    ],
-)
-def test_postdoc_cli_preserves_explicit_zero_for_validation(
-    flag: str, message: str, tmp_path: Path
+@pytest.mark.parametrize("flag", ["--n-reviewers", "--n-applications"])
+def test_postdoc_cli_rejects_zero_count_override_with_flag_name(
+    flag: str, tmp_path: Path
 ) -> None:
     destination = tmp_path / "invalid"
     result = _run_postdoc_cli(destination, flag, "0")
     assert result.returncode != 0
-    assert message in result.stderr
+    assert flag in result.stderr
+    assert "positive integer" in result.stderr
+    assert not destination.exists()
+
+
+def test_postdoc_cli_rejects_reviewers_below_largest_panel(tmp_path: Path) -> None:
+    destination = tmp_path / "invalid"
+    result = _run_postdoc_cli(destination, "--n-reviewers", "1")
+    assert result.returncode != 0
+    assert "n_reviewers must cover the largest panel" in result.stderr
     assert not destination.exists()
 
 

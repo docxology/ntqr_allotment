@@ -118,6 +118,13 @@ def main() -> None:
     print(alignment_path.resolve())
 
 
+def _positive_int(raw: str) -> int:
+    value = int(raw)
+    if value <= 0:
+        raise argparse.ArgumentTypeError("must be a positive integer")
+    return value
+
+
 def _parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", default="docs/manuscript/config.yaml")
@@ -130,8 +137,8 @@ def _parse_args() -> argparse.Namespace:
     parser.add_argument("--seeds", type=int, nargs="+")
     parser.add_argument("--panel-sizes", type=int, nargs="+")
     parser.add_argument("--strategies", nargs="+")
-    parser.add_argument("--n-reviewers", type=int)
-    parser.add_argument("--n-applications", type=int)
+    parser.add_argument("--n-reviewers", type=_positive_int)
+    parser.add_argument("--n-applications", type=_positive_int)
     return parser.parse_args()
 
 

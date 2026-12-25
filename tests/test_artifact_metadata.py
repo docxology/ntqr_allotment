@@ -204,17 +204,43 @@ def test_manuscript_pipeline_roster_is_dependency_ordered_and_complete() -> None
         assert (repo_root / "scripts" / name).is_file(), f"missing pipeline script {name}"
 
 
-def test_retained_sweep_provenance_references_existing_inputs() -> None:
+def test_retained_artifacts_reference_existing_config_paths() -> None:
     repo_root = Path(__file__).resolve().parents[1]
-    for name in ("sweep_results.json", "analytical_predictions.json"):
-        payload = json.loads(
-            (repo_root / "output/data" / name).read_text(encoding="utf-8")
+    artifacts = sorted((repo_root / "output" / "data").glob("*.json"))
+    assert artifacts, "expected retained JSON artifacts under output/data"
+    for path in artifacts:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        config_path = payload.get("config_path")
+        if config_path is None:
+            config_path = payload.get("metadata", {}).get("config_path")
+        if config_path is None:
+            continue
+        assert config_path == "docs/manuscript/config.yaml", path.name
+        assert (repo_root / config_path).is_file(), path.name
+        metadata = payload.get("metadata")
+        command = payload.get("command") or (
+            metadata.get("command") if isinstance(metadata, dict) else None
         )
-        metadata = payload["metadata"]
-        assert metadata["config_path"] == "docs/manuscript/config.yaml"
-        assert (repo_root / metadata["config_path"]).is_file()
-        tokens = shlex.split(metadata["command"])
-        script_tokens = [token for token in tokens if token.endswith(".py")]
-        assert script_tokens, "recorded command must name a producer script"
-        for token in script_tokens:
-            assert (repo_root / token).is_file(), f"missing producer script {token}"
+        if command:
+            tokens = shlex.split(command)
+            script_tokens = [token for token in tokens if token.endswith(".py")]
+            assert script_tokens, "recorded command must name a producer script"
+            for token in script_tokens:
+                assert (repo_root / token).is_file(), f"missing producer script {token}"
+
+
+def test_documented_output_artifacts_exist() -> None:
+    repo_root = Path(__file__).resolve().parents[1]
+    for relative in (
+        "output/web/ntqr_explorer.html",
+        "output/web/index.html",
+        "output/pdf/NTQR_allotment_combined.pdf",
+        "output/epub/NTQR_allotment_combined.epub",
+    ):
+        assert (repo_root / relative).is_file(), relative
+
+    reproduction = (repo_root / "docs" / "reproduction.md").read_text(encoding="utf-8")
+    assert "output/pdf/NTQR_allotment_combined.pdf" in reproduction
+    assert "output/epub/NTQR_allotment_combined.epub" in reproduction
+    assert "output/pdf/ntqr_allotment_combined.pdf" not in reproduction
+    assert "output/epub/ntqr_allotment_combined.epub" not in reproduction

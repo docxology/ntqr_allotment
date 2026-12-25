@@ -1,9 +1,9 @@
-# Runtime profiling and Python 3.15
+# Runtime profiling
 
-The project defaults to CPython 3.15 and retains a Python 3.12 package floor.
-CI runs the locked environment on Python 3.12, 3.13 and 3.15. The lockfiles
-include wheels usable on the new runtime; the profiling receipts record the
-actual installed distributions and interpreter build.
+The project defaults to CPython 3.13 and retains a Python 3.12 package floor.
+CI runs the locked environment on Python 3.12 and 3.13. The locked environment
+resolves binary wheels for those supported runtimes; the profiling receipts
+record the actual installed distributions and interpreter build.
 
 ## Reproduce
 
@@ -77,4 +77,4 @@ primitive calculations across every judge pair and both labels. The estimator,
 probability filter, branch convention and recorded empirical results are not
 changed by this normalization optimization.
 
-The final lock uses Pillow 13.0 wheels for CPython 3.15 on Linux. Earlier Pillow 12.2 receipts remain as named historical snapshots; current comparisons use the final dependency context.
+The final lock resolves Pillow 13.0 wheels for the supported CPython 3.12 and 3.13 Linux runtimes. Earlier Pillow 12.2 receipts remain as named historical snapshots; current comparisons use the final dependency context.
