@@ -1,4 +1,4 @@
-# Documentation index — compliance-ntqr_allotment
+# Documentation index — ntqr_allotment
 
 | Document | Purpose |
 | --- | --- |
