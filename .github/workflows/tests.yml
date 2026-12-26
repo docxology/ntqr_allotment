@@ -19,4 +19,9 @@ jobs:
           version: "0.13.5"
       - run: uv sync --locked --extra dev --python ${{ matrix.python }}
       - run: uv run --no-sync --python ${{ matrix.python }} python scripts/check_research.py
-      - run: uv run --no-sync --python ${{ matrix.python }} pytest
+      - name: Lint sources
+        run: uvx ruff check src scripts tests
+      - name: Run tests with coverage floor
+        run: uv run --no-sync --python ${{ matrix.python }} pytest --cov=src --cov-report=term-missing --cov-fail-under=90
+      - name: Check generated API reference
+        run: uv run --no-sync --python ${{ matrix.python }} python scripts/build_api_docs.py --check

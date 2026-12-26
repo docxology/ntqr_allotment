@@ -21,3 +21,5 @@ evidence tracks.
 The [artifact index](../output/README.md) describes the recorded data,
 figures, and release files. The published version is
 [Zenodo 21083780](https://zenodo.org/records/21083780).
+
+- [API reference](api/README.md) and [generated module index](api/index.md).

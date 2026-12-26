@@ -1,0 +1,26 @@
+version = 1
+
+[[annotations]]
+path = [
+  "src/**",
+  "tests/**",
+  "scripts/**",
+  "docs/**",
+  "audits/**",
+  "benchmarks/**",
+  "output/**",
+  "vendor/**",
+  ".github/**",
+  "*.md",
+  "*.cff",
+  "*.toml",
+  "*.yaml",
+  "*.yml",
+  "*.json",
+  "*.lock",
+  "run.sh",
+  "LICENSE",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Daniel Ari Friedman"
+SPDX-License-Identifier = "MIT"
