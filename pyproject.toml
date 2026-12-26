@@ -15,6 +15,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ntqr_allotment"
 version = "0.1.0"
+license = "Apache-2.0"
 description = "Sortition upstream of NTQR: how panel formation and size shape ground-truth-free evaluation of noisy experts."
 authors = [{name = "Daniel Ari Friedman", email = "danielarifriedman@gmail.com"}]
 readme = "README.md"
