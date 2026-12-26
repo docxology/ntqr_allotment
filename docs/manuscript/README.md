@@ -20,4 +20,4 @@ and build PDF, HTML, and EPUB with the pinned Template runner.
 
 ## Standard record
 
-`standard_record/` contains the placeholder-free reading-order summary required by the docxology public-repository standard and listed in `config.yaml` `files`. The numbered authored Markdown above remains the token-injected render source hydrated from retained data.
+The top-level `90_*.md` files contain the placeholder-free reading-order summary required by the docxology public-repository standard and listed in `config.yaml` `files`. The numbered authored Markdown above remains the token-injected render source hydrated from retained data.
