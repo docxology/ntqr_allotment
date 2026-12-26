@@ -45,3 +45,7 @@ evidence. The offline path uses no live adjudication provider.
 
 The [MIT License](LICENSE) covers project code. Third-party dependencies keep
 their own licenses. [Dependency notes](docs/dependencies.md)
+
+## Citation
+
+Cite this repository using [CITATION.cff](CITATION.cff).

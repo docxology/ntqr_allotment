@@ -203,3 +203,12 @@ live_postdoc_panel:
   progress_every: 25
   require_live: true
   cache_path: "output/data/postdoc_votes/gemma3_4b_votes.json"
+
+# Standard reading-order manuscript record (docxology public-repository standard).
+files:
+  - 90_01_abstract.md
+  - 90_02_introduction.md
+  - 90_03_methods.md
+  - 90_04_results.md
+  - 90_05_discussion.md
+  - 90_06_references.md

@@ -1,0 +1,3 @@
+# Methods and repository structure
+
+The Python package lives under `src/ntqr_allotment/` (`sortition.py`, `fairness.py`, `bloc_confound.py`, `independence_sweep.py`, `solver.py`, `agreement.py`, `theory.py`, `manuscript_variables.py`, and supporting modules) with scripts under `scripts/` and 36 test modules under `tests/`. The seeded synthetic study and retained evidence live under `data/`, `benchmarks/`, and `audits/`; the canonical manuscript sources, figure registry, configuration, and bibliography live in `docs/manuscript/`. Reproduce with the locked environment described in `docs/reproduction.md`.

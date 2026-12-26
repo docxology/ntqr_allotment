@@ -17,3 +17,7 @@ manuscript labels and filenames with short alternative descriptions.
 
 Follow [reproduction and rendering](../reproduction.md) to verify the tokens
 and build PDF, HTML, and EPUB with the pinned Template runner.
+
+## Standard record
+
+The top-level `90_*.md` files contain the placeholder-free reading-order summary required by the docxology public-repository standard and listed in `config.yaml` `files`. The numbered authored Markdown above remains the token-injected render source hydrated from retained data.

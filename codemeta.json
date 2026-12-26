@@ -1,0 +1,17 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "ntqr_allotment",
+  "description": "Sortition upstream of NTQR \u2014 a research testbed for how forming an expert panel and how many experts you draw shape what no-answer-key evaluation can infer about noisy experts of known precision, bias, and heterogeneity.",
+  "version": "0.1.0",
+  "license": "https://spdx.org/licenses/Apache-2.0",
+  "codeRepository": "https://github.com/docxology/ntqr_allotment",
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Daniel Ari",
+      "familyName": "Friedman"
+    }
+  ],
+  "dateCreated": "2026-12-26"
+}
