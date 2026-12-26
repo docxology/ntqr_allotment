@@ -1,0 +1,3 @@
+# Abstract
+
+NTQR_allotment is a research testbed for how expert-panel formation and sample size shape what ground-truth-free NTQR evaluation can infer about noisy experts of known precision, bias, and heterogeneity. It combines real sortition draws from the AGPL-3.0 `allotment` engine with the MIT-licensed `ntqr` algebraic evaluator on seeded synthetic studies. "Ground-truth-free" here means evaluation from unlabeled decision data with labels hidden from the algebraic solve and used only for oracle recovery scoring. This standard record is a placeholder-free overview; the authored manuscript sections hydrate generated template tokens from retained data.
