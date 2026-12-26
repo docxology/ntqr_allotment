@@ -49,3 +49,15 @@ their own licenses. [Dependency notes](docs/dependencies.md)
 ## Citation
 
 Cite this repository using [CITATION.cff](CITATION.cff).
+
+## Install and verify
+
+```bash
+uv sync --locked --extra dev
+uv run --no-sync python scripts/check_research.py
+uv run --no-sync pytest
+```
+
+Use the [offline reproduction guide](docs/reproduction.md) to replay the
+locked study and the [manuscript guide](docs/manuscript/README.md) to render
+the paper. Recent changes are recorded in [CHANGELOG.md](CHANGELOG.md).
