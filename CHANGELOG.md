@@ -6,6 +6,10 @@ All notable changes to `ntqr_allotment` are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Corrected the verification workflow link and the root guide’s references to local and shared policy.
+
 ## [0.1.0] - 2026-12-26
 
 ### Added
