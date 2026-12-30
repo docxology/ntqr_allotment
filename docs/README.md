@@ -23,3 +23,7 @@ figures, and release files. The published version is
 [Zenodo 21083780](https://zenodo.org/records/21083780).
 
 - [API reference](api/README.md) and [generated module index](api/index.md).
+
+Development follows the [calendar versioning guide](guides/versioning-and-releases.md).
+Use the [source metadata history](releases/v0.1.0/README.md) to distinguish the
+original published configuration from the last checkout before CalVer.

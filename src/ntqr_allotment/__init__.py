@@ -145,7 +145,7 @@ from .theory import (
     symbolic_single_classifier_axiom,
 )
 
-__version__ = "0.1.0"
+__version__ = "2026.12.30"
 
 __all__ = [
     # generator

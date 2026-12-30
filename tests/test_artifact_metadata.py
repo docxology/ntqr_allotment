@@ -132,7 +132,15 @@ def test_front_matter_metadata_is_template_readable() -> None:
         == "How Panel Formation and Size Shape Ground-Truth-Free Evaluation"
     )
 
-    publication = config["publication"]
+    development = config["publication"]
+    assert development["release_status"] == "unreleased"
+    assert development["intended_version"] == config["paper"]["version"]
+    assert not {"doi", "version_doi", "version_record", "doi_status"} & development.keys()
+
+    release = repo_root / "docs/releases/v0.1.0/tagged-config.yaml"
+    archived = yaml.safe_load(release.read_text(encoding="utf-8"))
+    assert archived["paper"]["version"] == development["last_published_version"]
+    publication = archived["publication"]
     assert "doi_status" not in publication
     assert publication.get("doi", "").startswith("10.5281/zenodo.")
     assert publication.get("version_doi", "").startswith("10.5281/zenodo.")
@@ -240,7 +248,11 @@ def test_documented_output_artifacts_exist() -> None:
         assert (repo_root / relative).is_file(), relative
 
     reproduction = (repo_root / "docs" / "reproduction.md").read_text(encoding="utf-8")
-    assert "output/pdf/NTQR_allotment_combined.pdf" in reproduction
-    assert "output/epub/NTQR_allotment_combined.epub" in reproduction
-    assert "output/pdf/ntqr_allotment_combined.pdf" not in reproduction
-    assert "output/epub/ntqr_allotment_combined.epub" not in reproduction
+    render, archived = reproduction.split("## Archived release")
+    assert "--project working/ntqr_allotment" in render
+    for ext in ("pdf", "epub"):
+        tracked = f"output/{ext}/NTQR_allotment_combined.{ext}"
+        fresh = f"output/{ext}/ntqr_allotment_combined.{ext}"
+        assert tracked in archived and fresh not in archived
+        assert fresh in render and tracked not in render
+        assert Path(tracked).name in {p.name for p in (repo_root / "output" / ext).iterdir()}
