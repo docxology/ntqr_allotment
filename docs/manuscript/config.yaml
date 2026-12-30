@@ -1,8 +1,10 @@
+manuscript_dir: "docs/manuscript"
+
 paper:
   title: "Sortition Upstream of NTQR"
   subtitle: "How Panel Formation and Size Shape Ground-Truth-Free Evaluation"
-  version: "0.1.0"
-  date: "2026-06-25"
+  version: "2026.12.30"
+  date: "2026-12-30"
   cover:
     image: "figures/ntqr_cover.png"
     title: "Sortition-to-NTQR schematic cover"
@@ -26,9 +28,10 @@ authors:
 
 publication:
   year: "2026"
-  doi: "10.5281/zenodo.21083779"
-  version_doi: "10.5281/zenodo.21083780"
-  version_record: "https://zenodo.org/records/21083780"
+  release_status: "unreleased"
+  visibility: "public"
+  intended_version: "2026.12.30"
+  last_published_version: "0.1.0"
 
 keywords:
   - "sortition"

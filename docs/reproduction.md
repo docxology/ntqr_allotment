@@ -75,9 +75,9 @@ the tracked evidence and figures. The full Stage 02 analysis roster includes
 live data producers. The targeted render above uses the recorded artifacts
 and leaves those producers idle.
 
-In the working checkout, look for
-`output/pdf/NTQR_allotment_combined.pdf`, `output/web/index.html`, and
-`output/epub/NTQR_allotment_combined.epub`. Stage 04 writes its validation
+For the lowercase project name in the commands above, look for
+`output/pdf/ntqr_allotment_combined.pdf`, `output/web/index.html`, and
+`output/epub/ntqr_allotment_combined.epub`. Stage 04 writes its validation
 report and rendered provenance receipt in `output/reports/`.
 Check the abstract, introduction, methods, results, discussion, and references,
 as well as the cover, twenty body figures, and resolved citations. The preamble
@@ -85,6 +85,11 @@ keeps figures and captions with their text to prevent overflowing float queues. 
 build may replace historical render files in its working checkout.
 
 ## Archived release
+
+The tracked release uses a different filename case. In a clean checkout,
+the historical readers are `output/pdf/NTQR_allotment_combined.pdf` and
+`output/epub/NTQR_allotment_combined.epub`. Keep these files separate
+from the fresh render, especially on case-insensitive filesystems.
 
 The [publication package](PUBLICATION_PACKAGE.md) describes the retained
 v0.1.0 PDF, EPUB, HTML, and historical slides. The **Visually equivalent provenance variant**

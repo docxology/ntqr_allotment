@@ -6,3 +6,7 @@ Verify: `uv run pytest` (tests). Generate variables via `scripts/z_generate_manu
 See the [repository standard](docs/repository-standard.md) for local requirements
 and the [shared template policy](https://github.com/docxology/template/blob/main/AGENTS.md)
 for conventions across template projects.
+
+Keep development versions aligned with the [release guide](docs/guides/versioning-and-releases.md).
+Never commit secrets, force-push, move published tags, bypass failing checks or hand-edit generated artifacts.
+Keep release records separate from development exports.

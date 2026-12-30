@@ -13,4 +13,5 @@
 | [manuscript/README.md](manuscript/README.md) | Manuscript build instructions |
 | [api/README.md](api/README.md) | API reference overview |
 | [api/index.md](api/index.md) | API index |
-| [releases/v0.1.0.md](releases/v0.1.0.md) | Release notes v0.1.0 |
+| [releases/v0.1.0.md](releases/v0.1.0.md) | December repository standard adoption |
+| [releases/v0.1.0/README.md](releases/v0.1.0/README.md) | June publication and pre-CalVer source metadata |

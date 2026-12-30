@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: Cite this repository together with the Git commit used for code and generated figures.
+message: For development, cite the commit used. For the published study, cite the archived version listed below.
 title: "NTQR Allotment: Panel Formation Before Algebraic Evaluation"
 type: software
-version: 0.1.0
+version: "2026.12.30"
 authors:
   - family-names: Friedman
     given-names: Daniel Ari
@@ -12,3 +12,13 @@ keywords:
   - sortition
   - reproducible research
 license: MIT
+
+references:
+  - type: software
+    title: "Sortition Upstream of NTQR"
+    authors:
+      - family-names: Friedman
+        given-names: Daniel Ari
+    version: "0.1.0"
+    doi: "10.5281/zenodo.21083780"
+    url: "https://zenodo.org/records/21083780"

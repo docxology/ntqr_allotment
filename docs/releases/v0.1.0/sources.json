@@ -1,0 +1,29 @@
+{
+  "tag": "v0.1.0",
+  "tag_commit": "9bdbdff9c9efadd60af00753dda75ef128f9dedb",
+  "tagged_source": "manuscript/config.yaml",
+  "tagged_sha256": "df610051e68f433b1d0adb2e71b82a0093c604a8d1aad27eb52d4a566c114b55",
+  "pre_calver_commit": "3c1305fb109b4573b8df284ba6a2c2fee55b5ba0",
+  "pre_calver_files": {
+    "CITATION.cff": {
+      "source": "CITATION.cff",
+      "sha256": "37d2405956601b9f1d993813cd33c9512d7a9a4be2d3448fb1c8939b4ce13df4"
+    },
+    "codemeta.json": {
+      "source": "codemeta.json",
+      "sha256": "a508b1140016f760a163198ba93602cb50ef387f4709b08d892ad31dc2ef4177"
+    },
+    "config.yaml": {
+      "source": "docs/manuscript/config.yaml",
+      "sha256": "621436a76c7e508f21605d303905c73c03b393e0035cffbf1fd19df4ca028195"
+    },
+    "render_manifest.json": {
+      "source": "output/data/render_manifest.json",
+      "sha256": "a61d8f82ee1e93defbfc2b61edd7ebda32fcc063030d0d783e0259f16183fe38"
+    },
+    "hydrated-config.yaml": {
+      "source": "output/manuscript/config.yaml",
+      "sha256": "49c00c1545d5af3dc0708599e6bbf96ddc314f2ed674b4aa0442cd9dc725ffcc"
+    }
+  }
+}

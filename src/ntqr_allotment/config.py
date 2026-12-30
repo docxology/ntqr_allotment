@@ -18,8 +18,8 @@ DEFAULT_PROFILE_NAME = "smoke"
 DEFAULT_CONFIG = """paper:
   title: "Sortition Upstream of NTQR"
   subtitle: "How Panel Formation and Size Shape Ground-Truth-Free Evaluation"
-  version: "0.1.0"
-  date: "2026-06-25"
+  version: "2026.12.30"
+  date: "2026-12-30"
   cover:
     image: "figures/ntqr_cover.png"
     title: "Sortition-to-NTQR schematic cover"
@@ -33,7 +33,10 @@ authors:
     corresponding: true
 
 publication:
-  doi_status: "forthcoming"
+  release_status: "unreleased"
+  visibility: "public"
+  intended_version: "2026.12.30"
+  last_published_version: "0.1.0"
   year: "2026"
 
 default_profile: manuscript_contrast
