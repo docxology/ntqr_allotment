@@ -18,6 +18,22 @@ def _compact(text: str) -> str:
     return " ".join(text.split())
 
 
+def test_verification_and_policy_references() -> None:
+    verification = _read("docs/verification.md")
+    workflow = ".github/workflows/tests.yml"
+    assert f"](../{workflow})" in verification
+    assert ".github/workflows/ci.yml" not in verification
+    steps = _read(workflow)
+    assert "scripts/check_research.py" in steps
+    assert re.search(r"\bpytest\b", steps)
+
+    policy = _read("AGENTS.md")
+    assert "../AGENTS.md" not in policy
+    assert "](docs/repository-standard.md)" in policy
+    assert (_REPO / "docs/repository-standard.md").is_file()
+    assert "](https://github.com/docxology/template/blob/main/AGENTS.md)" in policy
+
+
 _TEXT_SURFACES = (
     "README.md",
     "docs/study.md",
