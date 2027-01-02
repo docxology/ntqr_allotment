@@ -13,6 +13,7 @@ import argparse
 import csv
 from pathlib import Path
 
+from ntqr_allotment.determinism import ensure_deterministic_hashing
 from ntqr_allotment.independence_sweep import (
     IndependenceGrid,
     aggregate_independence,
@@ -97,4 +98,5 @@ def main(argv: list[str] | None = None) -> None:
 
 
 if __name__ == "__main__":
+    ensure_deterministic_hashing()
     main()

@@ -289,6 +289,6 @@ def test_script_main_writes_identical_csv_across_hash_seeds(tmp_path: Path) -> N
         assert Path(printed) == out.resolve()
         assert printed.endswith("independence_sweep.csv")
         payload = out.read_bytes()
-        assert payload
+        assert b",representative_sortition," in payload
         outputs.append(payload)
     assert outputs[0] == outputs[1]
