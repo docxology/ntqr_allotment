@@ -7,6 +7,7 @@ All notable changes to `ntqr_allotment` are documented here. The format follows
 
 ### Fixed
 
+- Make fresh independence-sweep CSVs reproducible across Python processes (#49).
 - Update the locked AnyIO dependency from 4.14.0 to 4.14.2 to address two security advisories (#47).
 - Corrected the verification workflow link and the root guide’s references to local and shared policy.
 

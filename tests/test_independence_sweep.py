@@ -7,6 +7,7 @@ broken/degenerate input flips it (it does not pass by construction).
 from __future__ import annotations
 
 import math
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -266,21 +267,28 @@ def test_script_writes_csv_with_header_and_data_row(tmp_path: Path) -> None:
     assert len(lines) - 1 >= 1
 
 
-def test_script_main_writes_requested_output_path_and_prints_path(tmp_path: Path) -> None:
-    out = tmp_path / "independence_sweep.csv"
-    result = subprocess.run(
-        [
-            sys.executable,
-            str(_PROJECT_ROOT / "scripts" / "run_independence_sweep.py"),
-            "--output",
-            str(out),
-        ],
-        capture_output=True,
-        text=True,
-        cwd=str(_PROJECT_ROOT),
-    )
-    assert result.returncode == 0, result.stderr
-    printed = result.stdout.strip().splitlines()[-1]
-    assert Path(printed).exists()
-    assert Path(printed) == out.resolve()
-    assert printed.endswith("independence_sweep.csv")
+def test_script_main_writes_identical_csv_across_hash_seeds(tmp_path: Path) -> None:
+    outputs = []
+    for seed in ("11", "29"):
+        out = tmp_path / seed / "independence_sweep.csv"
+        result = subprocess.run(
+            [
+                sys.executable,
+                str(_PROJECT_ROOT / "scripts" / "run_independence_sweep.py"),
+                "--output",
+                str(out),
+            ],
+            capture_output=True,
+            text=True,
+            cwd=str(_PROJECT_ROOT),
+            env={**os.environ, "PYTHONHASHSEED": seed},
+        )
+        assert result.returncode == 0, result.stderr
+        printed = result.stdout.strip().splitlines()[-1]
+        assert Path(printed).exists()
+        assert Path(printed) == out.resolve()
+        assert printed.endswith("independence_sweep.csv")
+        payload = out.read_bytes()
+        assert b",representative_sortition," in payload
+        outputs.append(payload)
+    assert outputs[0] == outputs[1]
